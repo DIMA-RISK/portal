@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-poppins), sans-serif;
+
+  --color-canvas: #000212;
+  --color-chrome: #07051a;
+  --color-card: #181430;
+  --color-popover: #0f0c28;
+
+  --color-brand: #754cbe;
+  --color-brand-hover: #643dac;
+  --color-brand-2: #9b7de2;
+  --color-brand-3: #c4a8f0;
+
+  --color-text: #ddd7ea;
+
+  --color-crit: #ef4444;
+  --color-crit-text: #f87171;
+  --color-high: #f97316;
+  --color-high-text: #fb923c;
+  --color-med: #eab308;
+  --color-med-text: #fbbf24;
+  --color-low: #22c55e;
+  --color-low-text: #4ade80;
+  --color-info: #60a5fa;
+
+  --radius-pill: 20px;
+  --radius-card: 14px;
+  --radius-ctrl: 8px;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-text);
+}
+
+@keyframes dropIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.animate-drop-in {
+  animation: dropIn 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-slide-up {
+  animation: slideUp 0.22s ease;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(117, 76, 190, 0.08) 25%,
+    rgba(117, 76, 190, 0.18) 50%,
+    rgba(117, 76, 190, 0.08) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
